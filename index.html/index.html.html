@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Dr. Sohanaa!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        /* First Screen */
+        #screen1 {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.8s ease;
+            padding: 20px;
+            z-index: 10;
+        }
+        
+        .message-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+        }
+        
+        h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .click-btn {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .click-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Stethoscopes in background */
+        .stethoscope {
+            position: absolute;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+        
+        /* Second Screen */
+        #screen2 {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            transition: left 0.8s ease;
+            padding: 20px;
+            z-index: 5;
+            color: white;
+            text-align: center;
+        }
+        
+        .celebration-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .congrats-text {
+            font-size: 26px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .air-rank {
+            font-size: 50px;
+            font-weight: bold;
+            color: #ff1493;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.7);
+        }
+        
+        .roby-message {
+            font-size: 22px;
+            line-height: 1.5;
+            margin: 20px 0;
+            color: #fff;
+        }
+        
+        .heart {
+            color: #ff1493;
+            font-size: 30px;
+            margin: 0 5px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            z-index: -1;
+        }
+        
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px;
+            z-index: -1;
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .congrats-text {
+                font-size: 22px;
+            }
+            
+            .roby-message {
+                font-size: 20px;
+            }
+            
+            .air-rank {
+                font-size: 40px;
+            }
+            
+            .stethoscope {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- First Screen -->
+    <div id="screen1">
+        <!-- Stethoscopes in background -->
+        <div class="stethoscope" style="top:10%; left:5%; transform:rotate(-20deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:15%; right:8%; transform:rotate(15deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:60%; left:8%; transform:rotate(45deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:70%; right:5%; transform:rotate(-10deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:30%; left:15%; transform:rotate(30deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:40%; right:12%; transform:rotate(-25deg);"><i class="fas fa-stethoscope"></i></div>
+        <div class="stethoscope" style="top:80%; left:12%; transform:rotate(10deg);"><i class="fas fa-stethoscope"></i></div>
+        
+        <div class="message-box">
+            <h1>Here is a little surprise for you<br>Dr. Sohanaa</h1>
+            <button class="click-btn" onclick="showCelebration()">
+                <i class="fas fa-gift"></i> Click Here
+            </button>
+        </div>
+    </div>
+    
+    <!-- Second Screen -->
+    <div id="screen2">
+        <div class="celebration-box">
+            <div class="congrats-text">🎉 CONGRATULATIONS! 🎉</div>
+            <div class="air-rank">AIR 569</div>
+            <div class="roby-message">
+                Roby is very proud of your hardwork 
+                <span class="heart">❤️</span><br>
+                and looking forward to see you blossom in life!
+            </div>
+            <div class="roby-message">
+                Congrats on scoring AIR 569!
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+            </div>
+            <button class="click-btn" onclick="goBack()" style="background:#302b63;">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const screen1 = document.getElementById('screen1');
+        const screen2 = document.getElementById('screen2');
+        
+        // Colors for confetti and fireworks
+        const colors = ['#ff1493', '#ffd700', '#00ff00', '#00ffff', '#ff69b4', '#ffff00'];
+        
+        // Show celebration screen
+        function showCelebration() {
+            screen1.style.transform = 'translateX(-100%)';
+            screen2.style.left = '0';
+            createConfetti();
+            createFireworks();
+        }
+        
+        // Go back to first screen
+        function goBack() {
+            screen1.style.transform = 'translateX(0)';
+            screen2.style.left = '100%';
+            
+            // Clear confetti and fireworks
+            const confetti = document.querySelectorAll('.confetti, .firework');
+            confetti.forEach(el => el.remove());
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 8 + 4;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 3 + 2;
+                const animationDelay = Math.random() * 5;
+                
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.left = `${left}vw`;
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                screen2.appendChild(confetti);
+                confetti.style.animation = `fall ${animationDuration}s linear ${animationDelay}s infinite`;
+            }
+            
+            // Add fall animation
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `
+                @keyframes fall {
+                    0% {
+                        transform: translateY(0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        }
+        
+        // Create fireworks
+        function createFireworks() {
+            const fireworkCount = 40;
+            
+            for (let i = 0; i < fireworkCount; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 4 + 2;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const duration = Math.random() * 2 + 1;
+                const delay = Math.random() * 5;
+                
+                firework.style.backgroundColor = color;
+                firework.style.boxShadow = `0 0 8px 1px ${color}`;
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                firework.style.left = `${left}vw`;
+                firework.style.top = `${top}vh`;
+                
+                screen2.appendChild(firework);
+                firework.style.animation = `pulse ${duration}s ease-in-out ${delay}s infinite`;
+            }
+            
+            // Add pulse animation
+            const pulseStyle = document.createElement('style');
+            pulseStyle.textContent = `
+                @keyframes pulse {
+                    0%, 100% {
+                        transform: scale(1);
+                        opacity: 0.8;
+                    }
+                    50% {
+                        transform: scale(1.5);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(pulseStyle);
+        }
+        
+        // Add more stethoscopes for mobile
+        window.addEventListener('load', function() {
+            if (window.innerWidth > 480) {
+                // Add more stethoscopes for larger screens
+                const stethPositions = [
+                    {top: '20%', left: '3%', rotate: '-15deg'},
+                    {top: '25%', right: '3%', rotate: '25deg'},
+                    {top: '85%', left: '3%', rotate: '20deg'},
+                    {top: '90%', right: '3%', rotate: '-30deg'},
+                    {top: '50%', left: '2%', rotate: '40deg'}
+                ];
+                
+                stethPositions.forEach(pos => {
+                    const steth = document.createElement('div');
+                    steth.className = 'stethoscope';
+                    steth.innerHTML = '<i class="fas fa-stethoscope"></i>';
+                    steth.style.top = pos.top;
+                    if (pos.left) steth.style.left = pos.left;
+                    if (pos.right) steth.style.right = pos.right;
+                    steth.style.transform = `rotate(${pos.rotate})`;
+                    screen1.appendChild(steth);
+                });
+            }
+            
+            // Add floating hearts to first screen
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.opacity = '0.2';
+                heart.style.zIndex = '-1';
+                heart.style.pointerEvents = 'none';
+                heart.style.animation = `float ${Math.random() * 6 + 4}s linear infinite`;
+                screen1.appendChild(heart);
+            }
+            
+            // Add float animation
+            const floatStyle = document.createElement('style');
+            floatStyle.textContent = `
+                @keyframes float {
+                    0%, 100% {
+                        transform: translateY(0) rotate(0deg);
+                    }
+                    50% {
+                        transform: translateY(-20px) rotate(180deg);
+                    }
+                }
+            `;
+            document.head.appendChild(floatStyle);
+        });
+        
+        // Touch support for mobile
+        screen1.addEventListener('touchstart', function(e) {
+            if (e.target === screen1) {
+                showCelebration();
+            }
+        });
+        
+        // Also allow tapping anywhere on first screen
+        screen1.addEventListener('click', function(e) {
+            if (e.target === screen1) {
+                showCelebration();
+            }
+        });
+    </script>
+</body>
+</html>
